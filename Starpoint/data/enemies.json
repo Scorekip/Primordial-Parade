@@ -1,0 +1,105 @@
+[
+  {"name": "=== NORMAL ENEMIES ===", "element": "Category", "max_hp": 0, "defense": 0, "attack_type": "header", "category": "normal", "color": "green"},
+  {"name": "Foam Slime", "element": "Water", "max_hp": 5000, "defense": 500, "attack_type": "single", "category": "normal", "debuff_resist": 5},
+  {"name": "Spinner", "element": "Neutral", "max_hp": 7500, "defense": 300, "attack_type": "all", "category": "normal", "debuff_resist": 10},
+  {"name": "Flower Dweller", "element": "Nature", "max_hp": 10000, "defense": 500, "attack_type": "heal", "category": "normal", "debuff_resist": 10},
+  {"name": "Crawler", "element": "Dark", "max_hp": 12000, "defense": 250, "attack_type": "adjacent", "category": "normal", "debuff_resist": 15},
+  {"name": "=== ELITE ENEMIES ===", "element": "Category", "max_hp": 0, "defense": 0, "attack_type": "header", "category": "elite", "color": "blue"},
+  {"name": "Stone Hurdler", "element": "Neutral", "max_hp": 15000, "defense": 1000, "attack_type": "stone_hurdler", "category": "elite", "debuff_resist": 10,
+    "passives": [
+      {
+        "trigger": "synergy",
+        "synergy_with": "Magma Hurdler",
+        "effect": [
+          {"type": "dr_buff", "value": 25, "target": "self", "source": "Magma_Synergy"},
+          {"type": "damage_dealt_debuff", "value": 25, "target": "self", "source": "Magma_Synergy"}
+        ]
+      }
+    ]
+  },
+  {"name": "Drill Worm", "element": "Neutral", "max_hp": 13000, "defense": 350, "attack_type": "drill_worm", "category": "elite", "debuff_resist": 5},
+  {"name": "Frost Flower Dweller", "element": "Ice", "max_hp": 10000, "defense": 200, "attack_type": "frost_flower_dweller", "category": "elite", "debuff_resist": 15},
+  {"name": "Sparkling", "element": "Lightning", "max_hp": 17500, "defense": 100, "attack_type": "sparkling", "category": "elite", "debuff_resist": 10},
+  {"name": "=== BOSS ENEMIES ===", "element": "Category", "max_hp": 0, "defense": 0, "attack_type": "header", "category": "boss", "color": "red"},
+  {"name": "Magma Hurdler", "element": "Fire", "max_hp": 40000, "defense": 500, "attack_type": "magma_hurdler", "category": "boss", "debuff_resist": 15,
+    "traits": [
+      {
+        "trigger": "synergy",
+        "synergy_with": "Stone Hurdler",
+        "effect": [
+          {"type": "dr_buff", "value": 25, "target": "self", "source": "Stone_Synergy"},
+          {"type": "damage_dealt_debuff", "value": 25, "target": "self", "source": "Stone_Synergy"}
+        ]
+      },
+      {
+        "trigger": "hp_below_50",
+        "effect": [
+          {"type": "dmg_dealt_buff", "value": 10, "target": "self", "source": "Boss_50"},
+          {"type": "dr_buff", "value": 10, "target": "self", "source": "Boss_50"}
+        ]
+      }
+    ]
+  },
+  {"name": "Frost Crawler", "element": "Ice", "max_hp": 25000, "defense": 800, "attack_type": "frost_crawler", "category": "boss", "debuff_resist": 5,
+    "traits": [
+      {
+        "trigger": "battle_start",
+        "effect": [
+          {"type": "hail", "target": "all", "source": "Frost_Crawler"}
+        ]
+      },
+      {
+        "trigger": "hp_below_50",
+        "effect": [
+          {"type": "dmg_dealt_buff", "value": 10, "target": "self", "source": "Boss_50"},
+          {"type": "dr_buff", "value": 10, "target": "self", "source": "Boss_50"}
+        ]
+      }
+    ]
+  },
+  {"name": "Bubble Beast", "element": "Water", "max_hp": 26000, "defense": 650, "attack_type": "bubble_beast", "category": "boss", "debuff_resist": 20,
+    "traits": [
+      {
+        "trigger": "battle_start",
+        "effect": [
+          {"type": "water_protection", "value": 90, "target": "water_enemies", "source": "Bubble_Beast"}
+        ]
+      },
+      {
+        "trigger": "hp_below_50",
+        "effect": [
+          {"type": "dmg_dealt_buff", "value": 10, "target": "self", "source": "Boss_50"},
+          {"type": "dr_buff", "value": 10, "target": "self", "source": "Boss_50"}
+        ]
+      }
+    ]
+  },
+  {"name": "Lightning Manifestation", "element": "Lightning", "max_hp": 27000, "defense": 300, "attack_type": "lightning_manifestation", "category": "boss", "debuff_resist": 20,
+    "traits": [
+      {
+        "trigger": "battle_start",
+        "effect": [
+          {"type": "energy_gain_block", "target": "all_party", "source": "Lightning_Manifestation"}
+        ]
+      },
+      {
+        "trigger": "hp_below_50",
+        "effect": [
+          {"type": "dmg_dealt_buff", "value": 10, "target": "self", "source": "Boss_50"},
+          {"type": "dr_buff", "value": 10, "target": "self", "source": "Boss_50"}
+        ]
+      }
+    ]
+  },
+  {"name": "=== TEST DUMMIES ===", "element": "Category", "max_hp": 0, "defense": 0, "attack_type": "header", "category": "test", "color": "purple"},
+  {"name": "Dummy", "element": "Neutral", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Fire)", "element": "Fire", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Water)", "element": "Water", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Nature)", "element": "Nature", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Wind)", "element": "Wind", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Lightning)", "element": "Lightning", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Ice)", "element": "Ice", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Dark)", "element": "Dark", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Light)", "element": "Light", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"},
+  {"name": "Dummy (Celestial)", "element": "Celestial", "max_hp": 1000000, "defense": 5000, "attack_type": "single", "category": "test"}
+] 

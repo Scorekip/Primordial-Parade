@@ -1,0 +1,47 @@
+{
+  "battle": {
+    "max_defense_reduction": 80,
+    "max_energy": 200,
+    "max_stellar_charge": 300,
+    "default_crit_damage": 50,
+    "default_crit_chance": 10,
+    "basic_attack_energy_gain": 20,
+    "skill_energy_gain": 40,
+    "ultimate_energy_gain": 0,
+    "basic_attack_stellar_gain": 0,
+    "skill_stellar_gain": 0,
+    "ultimate_stellar_gain": 60,
+    "stellar_ultimate_stellar_gain": 0,
+    "stellar_ultimate_energy_gain": 0
+  },
+  "sp_system": {
+    "starting_sp": 5,
+    "max_sp": 7,
+    "basic_attack_sp_gain": 1,
+    "skill_sp_cost": 1
+  },
+  "passives": {
+    "hp_thresholds": {
+      "low_hp": 0.5,
+      "critical_hp": 0.25
+    },
+    "bonus_multipliers": {
+      "noel_def_bonus": 0.6,
+      "skip_healing_bonus": 0.2
+    }
+  },
+  "artifacts": {
+    "foam_slime_gel_hp_bonus": 0.10,
+    "star_fruit_healing_bonus": 15,
+    "pink_water_ult_bonus": 20
+  },
+  "energy_costs": {
+    "default_ultimate": 100,
+    "skip_ultimate": 80,
+    "sunday_ultimate": 120
+  },
+  "element_multipliers": {
+    "neutral_damage_taken": 0.9,
+    "weak_multiplier": 0.75
+  }
+} 

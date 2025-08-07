@@ -1,0 +1,430 @@
+{
+  "gacha_system": {
+    "description": "Data-driven gacha system configuration",
+    "currency": {
+      "name": "Shards of Omnipresence",
+      "short_name": "Shards",
+      "starting_amount": 2000,
+      "earn_per_star": 100,
+      "duplicate_shard_value": 50
+    },
+    "ancient_coins": {
+      "name": "Ancient Coins",
+      "short_name": "Coins",
+      "starting_amount": 0,
+      "earn_per_star": 1,
+      "description": "Ancient currency used for artifact gacha"
+    },
+    "pity_system": {
+      "description": "Pity system configuration",
+      "pity_thresholds": {
+        "twenty_pull": {
+          "description": "10-pull pity (every 10 pulls)",
+          "threshold": 10,
+          "guaranteed_rarity": "rare",
+          "counter_name": "twenty_pull_counter",
+          "reset_on_trigger": true
+        },
+        "thirty_pull": {
+          "description": "30-pull pity (every 30 pulls)",
+          "threshold": 30,
+          "guaranteed_rarity": "super_rare",
+          "counter_name": "thirty_pull_counter",
+          "reset_on_trigger": true
+        },
+        "hundred_pull": {
+          "description": "100-pull pity (every 100 pulls)",
+          "threshold": 100,
+          "guaranteed_rarity": "ultra_rare",
+          "counter_name": "hundred_pull_counter",
+          "reset_on_trigger": true
+        },
+        "three_hundred_pull": {
+          "description": "300-pull pity (every 300 pulls)",
+          "threshold": 300,
+          "guaranteed_rarity": "primordial",
+          "counter_name": "three_hundred_pull_counter",
+          "reset_on_trigger": true
+        }
+      },
+      "priority_order": [
+        "three_hundred_pull",
+        "hundred_pull", 
+        "thirty_pull",
+        "twenty_pull"
+      ],
+      "counter_reset_rules": {
+        "description": "Rules for resetting pity counters",
+        "natural_pull_reset": {
+          "description": "Reset counters when pulling naturally",
+          "twenty_pull_counter": ["rare", "super_rare", "ultra_rare", "primordial"],
+          "thirty_pull_counter": ["super_rare", "ultra_rare", "primordial"],
+          "hundred_pull_counter": ["ultra_rare", "primordial"],
+          "three_hundred_pull_counter": ["primordial"]
+        }
+      }
+    },
+    "banners": {
+      "description": "Gacha banner configurations",
+      "standard": {
+        "name": "Character Banner",
+        "description": "Character gacha banner with characters and soul fragments only",
+        "single_cost": 100,
+        "ten_cost": 900,
+        "rates": {
+          "rare_fragment": 31,
+          "super_rare_fragment": 20,
+          "ultra_rare_fragment": 10,
+          "primordial_fragment": 5,
+          "rare": 20,
+          "super_rare": 10,
+          "ultra_rare": 3,
+          "primordial": 1
+        },
+        "guarantees": {
+          "ten_pull": "rare",
+          "twenty_pull": "rare",
+          "fifty_pull": "super_rare",
+          "hundred_pull": "ultra_rare",
+          "three_hundred_pull": "primordial"
+        },
+        "items": {
+          "rare_fragment": [
+            "Skip's Soul Fragment",
+            "Noel's Soul Fragment",
+            "Nimrod's Soul Fragment",
+            "Ike's Soul Fragment"
+          ],
+          "super_rare_fragment": [
+            "Tighnari's Soul Fragment"
+          ],
+          "ultra_rare_fragment": [
+            "Sunday's Soul Fragment",
+            "Luca's Soul Fragment",
+            "Yakumo's Soul Fragment"
+          ],
+          "primordial_fragment": [
+            "Placeholder Primordial's Soul Fragment"
+          ],
+          "rare": [
+            "Skip",
+            "Noel",
+            "Nimrod",
+            "Ike"
+          ],
+          "super_rare": [
+            "Tighnari"
+          ],
+          "ultra_rare": [
+            "Sunday",
+            "Luca",
+            "Yakumo"
+          ],
+          "primordial": [
+            "Placeholder Primordial"
+          ]
+        },
+        "fragment_quantities": {
+          "1_fragment": 35,
+          "2_fragments": 30,
+          "3_fragments": 20,
+          "4_fragments": 10,
+          "5_fragments": 5
+        },
+        "fragment_compensation": {
+          "rare": 10,
+          "super_rare": 20,
+          "ultra_rare": 30,
+          "primordial": 50
+        }
+      },
+      "artifact": {
+        "name": "Artifact Banner",
+        "description": "Artifact gacha banner with artifacts and upgrade materials",
+        "currency": "ancient_coins",
+        "single_cost": 1,
+        "five_cost": 5,
+        "rates": {
+          "common_artifact": 60,
+          "epic_artifact": 30,
+          "legendary_artifact": 10
+        },
+        "guarantees": {
+          "ten_pull": "common_artifact",
+          "twenty_pull": "epic_artifact",
+          "fifty_pull": "legendary_artifact"
+        },
+        "items": {
+          "common_artifact": [
+            "Foam Slime Gel",
+            "Frost Lily Petal",
+            "Smoldering Stone"
+          ],
+          "epic_artifact": [
+            "Star Fruit",
+            "Pink Water"
+          ],
+          "legendary_artifact": [
+            "\"Legend of Rebirth\""
+          ]
+        }
+      },
+      "rate_up": {
+        "name": "Rate-Up Banner",
+        "description": "Banner with increased rates for featured characters",
+        "single_cost": 100,
+        "ten_cost": 900,
+        "rates": {
+          "common_mat": 30,
+          "rare_fragment": 25,
+          "epic_mat": 15,
+          "super_rare_fragment": 12,
+          "legendary_mat": 5,
+          "ultra_rare_fragment": 6,
+          "ultra_rare": 2,
+          "primordial_fragment": 3,
+          "super_rare": 3.5,
+          "rare": 4.2,
+          "primordial": 0.3
+        },
+        "guarantees": {
+          "ten_pull": "rare",
+          "twenty_pull": "rare",
+          "fifty_pull": "super_rare",
+          "hundred_pull": "ultra_rare",
+          "three_hundred_pull": "primordial"
+        },
+        "items": {
+          "common_mat": [
+            "Artifact Upgrade Material (Common)"
+          ],
+          "epic_mat": [
+            "Artifact Upgrade Material (Epic)"
+          ],
+          "legendary_mat": [
+            "Artifact Upgrade Material (Legendary)"
+          ],
+          "rare_fragment": [
+            "Skip's Soul Fragment",
+            "Noel's Soul Fragment",
+            "Nimrod's Soul Fragment",
+            "Ike's Soul Fragment"
+          ],
+          "super_rare_fragment": [
+            "Tighnari's Soul Fragment"
+          ],
+          "ultra_rare_fragment": [
+            "Sunday's Soul Fragment",
+            "Luca's Soul Fragment",
+            "Yakumo's Soul Fragment"
+          ],
+          "primordial_fragment": [
+            "Placeholder Primordial's Soul Fragment"
+          ],
+          "rare": [
+            "Skip",
+            "Noel",
+            "Nimrod",
+            "Ike"
+          ],
+          "super_rare": [
+            "Tighnari"
+          ],
+          "ultra_rare": [
+            "Sunday",
+            "Luca",
+            "Yakumo"
+          ],
+          "primordial": [
+            "Placeholder Primordial"
+          ]
+        },
+        "fragment_quantities": {
+          "1_fragment": 30,
+          "2_fragments": 35,
+          "3_fragments": 25,
+          "4_fragments": 8,
+          "5_fragments": 2
+        },
+        "fragment_compensation": {
+          "rare": 15,
+          "super_rare": 25,
+          "ultra_rare": 35,
+          "primordial": 55
+        }
+      }
+    },
+    "rarity_configuration": {
+      "description": "Rarity system configuration",
+      "rarities": {
+        "common_mat": {
+          "description": "Common materials",
+          "display_name": "Common",
+          "color": "#808080",
+          "star_display": "",
+          "fragment_value": 1
+        },
+        "epic_mat": {
+          "description": "Epic materials",
+          "display_name": "Epic",
+          "color": "#ffa500",
+          "star_display": "★",
+          "fragment_value": 2
+        },
+        "legendary_mat": {
+          "description": "Legendary materials",
+          "display_name": "Legendary",
+          "color": "#ff0000",
+          "star_display": "★★",
+          "fragment_value": 3
+        },
+        "rare_fragment": {
+          "description": "Rare character fragments",
+          "display_name": "Rare",
+          "color": "#00ff00",
+          "star_display": "★",
+          "fragment_value": 10
+        },
+        "super_rare_fragment": {
+          "description": "Super rare character fragments",
+          "display_name": "Super Rare",
+          "color": "#ffff00",
+          "star_display": "★★",
+          "fragment_value": 20
+        },
+        "ultra_rare_fragment": {
+          "description": "Ultra rare character fragments",
+          "display_name": "Ultra Rare",
+          "color": "#87ceeb",
+          "star_display": "★★★",
+          "fragment_value": 30
+        },
+        "primordial_fragment": {
+          "description": "Primordial character fragments",
+          "display_name": "Primordial",
+          "color": "#800080",
+          "star_display": "★★★★",
+          "fragment_value": 50
+        },
+        "rare": {
+          "description": "Rare characters",
+          "display_name": "Rare",
+          "color": "#00ff00",
+          "star_display": "★",
+          "fragment_value": 10
+        },
+        "super_rare": {
+          "description": "Super rare characters",
+          "display_name": "Super Rare",
+          "color": "#ffff00",
+          "star_display": "★★",
+          "fragment_value": 20
+        },
+        "ultra_rare": {
+          "description": "Ultra rare characters",
+          "display_name": "Ultra Rare",
+          "color": "#87ceeb",
+          "star_display": "★★★",
+          "fragment_value": 30
+        },
+        "primordial": {
+          "description": "Primordial characters",
+          "display_name": "Primordial",
+          "color": "#800080",
+          "star_display": "★★★★",
+          "fragment_value": 50
+        }
+      },
+      "character_rarities": [
+        "rare",
+        "super_rare", 
+        "ultra_rare",
+        "primordial"
+      ],
+      "material_rarities": [
+        "common_mat",
+        "epic_mat",
+        "legendary_mat"
+      ],
+      "fragment_rarities": [
+        "rare_fragment",
+        "super_rare_fragment",
+        "ultra_rare_fragment",
+        "primordial_fragment"
+      ]
+    },
+    "pull_mechanics": {
+      "description": "Pull mechanics configuration",
+      "single_pull": {
+        "description": "Single pull mechanics",
+        "cost": 100,
+        "items_per_pull": 1,
+        "pity_increment": 1
+      },
+      "ten_pull": {
+        "description": "Ten pull mechanics",
+        "cost": 900,
+        "items_per_pull": 10,
+        "pity_increment": 10,
+        "guaranteed_rarity": "rare"
+      },
+      "pull_animations": {
+        "description": "Pull animation settings",
+        "animation_duration": 2000,
+        "show_rarity_colors": true,
+        "show_star_effects": true
+      }
+    },
+    "duplicate_handling": {
+      "description": "Duplicate item handling",
+      "character_duplicates": {
+        "description": "What happens when pulling duplicate characters",
+        "action": "convert_to_fragments",
+        "fragment_conversion": {
+          "rare": 10,
+          "super_rare": 20,
+          "ultra_rare": 30,
+          "primordial": 50
+        }
+      },
+      "fragment_duplicates": {
+        "description": "What happens when pulling duplicate fragments",
+        "action": "add_to_fragment_count",
+        "max_fragments_per_character": 20
+      },
+      "material_duplicates": {
+        "description": "What happens when pulling duplicate materials",
+        "action": "add_to_inventory",
+        "stackable": true
+      }
+    },
+    "statistics_tracking": {
+      "description": "Gacha statistics tracking",
+      "tracked_metrics": [
+        "total_pulls",
+        "pulls_per_banner",
+        "rarity_distribution",
+        "pity_triggers",
+        "duplicate_count",
+        "fragments_earned"
+      ],
+      "achievements": {
+        "first_pull": {
+          "description": "First gacha pull",
+          "reward": "bonus_shards",
+          "amount": 100
+        },
+        "hundred_pulls": {
+          "description": "100 total pulls",
+          "reward": "bonus_shards",
+          "amount": 500
+        },
+        "thousand_pulls": {
+          "description": "1000 total pulls",
+          "reward": "bonus_shards",
+          "amount": 2000
+        }
+      }
+    }
+  }
+} 

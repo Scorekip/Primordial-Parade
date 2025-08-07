@@ -1,0 +1,178 @@
+{
+  "battle_flags": {
+    "hail_active": {
+      "description": "Controls hail weather effect in battle",
+      "default_value": false,
+      "triggers": [
+        {
+          "enemy": "Frost Crawler",
+          "trigger": "battle_start",
+          "action": "set_true",
+          "description": "Frost Crawler activates hail at battle start"
+        },
+
+      ],
+      "effects": [
+        {
+          "target": "ice_enemies",
+          "effect": "heal",
+          "value": 0.1,
+          "max_heal": 1000,
+          "description": "Ice enemies heal 10% max HP (max 1000) at start of turn"
+        },
+        {
+          "target": "non_ice_party",
+          "effect": "damage",
+          "value": 250,
+          "description": "Non-ice party members take 250 damage at start of turn"
+        }
+      ]
+    },
+    "dummy_energy_given": {
+      "description": "Tracks if energy has been given in dummy battles",
+      "default_value": false,
+      "triggers": [
+        {
+          "condition": "dummy_battle_start",
+          "action": "set_false",
+          "description": "Reset energy given flag at dummy battle start"
+        }
+      ]
+    },
+    "water_protection_active": {
+      "description": "Controls water protection effect from Bubble Beast",
+      "default_value": false,
+      "triggers": [
+        {
+          "enemy": "Bubble Beast",
+          "trigger": "battle_start",
+          "action": "set_true",
+          "description": "Bubble Beast activates water protection at battle start"
+        },
+        {
+          "enemy": "Bubble Beast",
+          "trigger": "death",
+          "action": "set_false",
+          "description": "Water protection fades when Bubble Beast dies"
+        }
+      ]
+    },
+    "energy_gain_blocked": {
+      "description": "Controls energy gain blocking from Lightning Manifestation",
+      "default_value": false,
+      "triggers": [
+        {
+          "enemy": "Lightning Manifestation",
+          "trigger": "battle_start",
+          "action": "set_true",
+          "description": "Lightning Manifestation blocks energy gain at battle start"
+        }
+      ]
+    }
+  },
+  "battle_conditions": {
+    "victory_conditions": {
+      "boss_defeat": {
+        "description": "Battle ends when boss is defeated",
+        "enemies": ["Bubble Beast", "Frost Crawler", "Magma Hurdler", "Lightning Manifestation"],
+        "action": "end_battle"
+      },
+      "wave_completion": {
+        "description": "Battle ends when all waves are defeated",
+        "condition": "all_waves_defeated",
+        "action": "end_battle"
+      },
+      "farming_completion": {
+        "description": "Battle ends when farming target is reached",
+        "condition": "farming_target_reached",
+        "action": "end_battle"
+      }
+    },
+    "defeat_conditions": {
+      "party_defeated": {
+        "description": "Battle ends when all party members are defeated",
+        "condition": "all_party_defeated",
+        "action": "end_battle"
+      }
+    }
+  },
+  "battle_mechanics": {
+    "energy_system": {
+      "max_energy": 200,
+      "basic_attack_gain": 20,
+      "skill_gain": 40,
+      "ultimate_gain": 0,
+      "blocked_by": ["energy_gain_blocked"]
+    },
+    "stellar_system": {
+      "max_stellar_charge": 300,
+      "basic_attack_gain": 0,
+      "skill_gain": 0,
+      "ultimate_gain": 0,
+      "stellar_ultimate_gain": 0
+    },
+    "sp_system": {
+      "starting_sp": 5,
+      "max_sp": 7,
+      "basic_attack_gain": 1,
+      "skill_cost": 1
+    },
+    "damage_calculation": {
+      "defense_reduction_per_10_def": 0.1,
+      "defense_reduction_cap": 80,
+      "default_crit_chance": 10,
+      "default_crit_damage": 50
+    },
+    "status_effects": {
+      "freeze": {
+        "duration": 1,
+        "effect": "skip_turn",
+        "description": "Frozen targets cannot act"
+      },
+      "burn": {
+        "duration": 4,
+        "damage_per_turn": 150,
+        "description": "Burning targets take damage each turn"
+      },
+      "bubble": {
+        "duration": 2,
+        "effect": "damage_immunity",
+        "description": "Bubbled targets are immune to damage"
+      }
+    }
+  },
+  "battle_events": {
+    "turn_start": [
+      {
+        "flag": "hail_active",
+        "condition": "true",
+        "effects": [
+          {
+            "target": "ice_enemies",
+            "effect": "heal",
+            "value": 0.1,
+            "max_heal": 1000
+          },
+          {
+            "target": "non_ice_party",
+            "effect": "damage",
+            "value": 250
+          }
+        ]
+      }
+    ],
+    "enemy_death": [
+      {
+        "enemy": "Bubble Beast",
+        "action": "remove_water_protection",
+        "target": "water_enemies",
+        "description": "Remove water protection from all water enemies"
+      },
+      {
+        "enemy": "Frost Crawler",
+        "action": "disable_hail",
+        "description": "Disable hail weather effect"
+      }
+    ]
+  }
+} 

@@ -1,0 +1,256 @@
+[
+  {
+    "name": "Skip's Basic Attack",
+    "type": "Attack",
+    "desc": "Attack target (50% max HP)",
+    "target": "enemy",
+    "effect": [
+      {"type": "damage", "amount": "0.5 * CASTER.max_hp"}
+    ],
+    "sp_gain": 1
+  },
+  {
+    "name": "Skip's Skill",
+    "type": "Heal",
+    "desc": "Heal target (40% Skip's max HP)",
+    "target": "ally",
+    "cost": {"sp": 1},
+    "effect": [
+      {"type": "heal", "amount": "0.4 * CASTER.max_hp"}
+    ]
+  },
+  {
+    "name": "Skip's Ultimate",
+    "type": "Heal",
+    "desc": "Heal all allies (30% max HP)",
+    "target": "all_allies",
+    "cost": {"energy": 100},
+    "effect": [
+      {"type": "heal", "amount": "0.3 * CASTER.max_hp"}
+    ]
+  },
+  {
+    "name": "Skip's Stellar Ultimate",
+    "type": "Heal/Buff",
+    "desc": "Heal party (50% max HP). Increase all allies incoming healing by 30% for 3 turns.",
+    "target": "all_allies",
+    "cost": {"stellar_charge": 300},
+    "effect": [
+      {"type": "heal", "amount": "0.5 * CASTER.max_hp"},
+      {"type": "healing_bonus", "value": 30, "duration": 3}
+    ]
+  },
+  {
+    "name": "Noel's Basic Attack",
+    "type": "Attack",
+    "desc": "Attack target (50% def)",
+    "target": "enemy",
+    "effect": [
+      {"type": "damage", "amount": "0.5 * CASTER.defense"}
+    ],
+    "sp_gain": 1
+  },
+  {
+    "name": "Noel's Skill",
+    "type": "Shield",
+    "desc": "Shield party (40% def) (2 turns)",
+    "target": "self",
+    "cost": {"sp": 1},
+    "effect": [
+      {"type": "shield", "value": "0.4 * CASTER.defense", "target": "all_allies", "duration": 2}
+    ]
+  },
+  {
+    "name": "Noel's Ultimate",
+    "type": "Attack/Shield",
+    "desc": "Deal dmg to all enemies (75% def), shield party (75% def) (3 turns)",
+    "target": "all_enemies",
+    "cost": {"energy": 140},
+    "effect": [
+      {"type": "damage", "amount": "0.75 * CASTER.defense"},
+      {"type": "shield", "value": "0.75 * CASTER.defense", "target": "all_allies", "duration": 3}
+    ]
+  },
+  {
+    "name": "Noel's Stellar Ultimate",
+    "type": "Attack/Shield",
+    "desc": "Deal dmg to all enemies (100% def). Shield party (100% def) (3 turns)",
+    "target": "all_enemies",
+    "cost": {"stellar_charge": 280},
+    "effect": [
+      {"type": "damage", "amount": "1.0 * CASTER.defense"},
+      {"type": "shield", "value": "1.0 * CASTER.defense", "target": "all_allies", "duration": 3}
+    ]
+  },
+  {
+    "name": "Nimrod's Basic Attack",
+    "type": "Attack",
+    "desc": "Attack target (100% atk)",
+    "target": "enemy",
+    "effect": [
+      {"type": "damage", "amount": "1.0 * CASTER.atk"}
+    ],
+    "sp_gain": 1
+  },
+  {
+    "name": "Nimrod's Skill",
+    "type": "Attack/Splash",
+    "desc": "Attack target (120% atk), deal dmg to adjacent enemies (50% atk)",
+    "target": "enemy",
+    "cost": {"sp": 1},
+    "effect": [
+      {"type": "damage", "amount": "1.2 * CASTER.atk"},
+      {"type": "adjacent_splash", "amount": "0.5 * CASTER.atk"}
+    ]
+  },
+  {
+    "name": "Nimrod's Ultimate",
+    "type": "Attack",
+    "desc": "Attack all enemies (200% atk)",
+    "target": "all_enemies",
+    "cost": {"energy": 100},
+    "effect": [
+      {"type": "damage", "amount": "2.0 * CASTER.atk"}
+    ]
+  },
+  {
+    "name": "Nimrod's Stellar Ultimate",
+    "type": "Attack/Freeze",
+    "desc": "Attack all enemies (250% atk). 50% chance to freeze enemy hit for 2 turns",
+    "target": "all_enemies",
+    "cost": {"stellar_charge": 250},
+    "effect": [
+      {"type": "damage", "amount": "2.5 * CASTER.atk"},
+      {"type": "freeze", "chance": 0.5, "duration": 2}
+    ]
+  },
+  {
+    "name": "Sunday's Basic Attack",
+    "type": "Attack",
+    "desc": "Attack target (100% atk)",
+    "target": "enemy",
+    "effect": [
+      {"type": "damage", "amount": "1.0 * CASTER.atk"}
+    ],
+    "sp_gain": 1
+  },
+  {
+    "name": "Sunday's Skill",
+    "type": "Buff",
+    "desc": "Increase crit rate of a selected ally by 25% for 3 turns",
+    "target": "ally",
+    "cost": {"sp": 1},
+    "effect": [
+      {"type": "crit_rate_buff", "value": 25, "duration": 3}
+    ]
+  },
+  {
+    "name": "Sunday's Ultimate",
+    "type": "Buff",
+    "desc": "Increase crit dmg of a selected ally by 75% for 3 turns",
+    "target": "ally",
+    "cost": {"energy": 170},
+    "effect": [
+      {"type": "crit_dmg_buff", "value": 75, "duration": 3}
+    ]
+  },
+  {
+    "name": "Sunday's Stellar Ultimate",
+    "type": "Buff/Energy Restore",
+    "desc": "Increase crit dmg of a selected ally by 100% for 3 turns and restore 20 energy for them and 20 stellar charge",
+    "target": "ally",
+    "cost": {"stellar_charge": 340},
+    "effect": [
+      {"type": "crit_dmg_buff", "value": 100, "duration": 3},
+      {"type": "energy_restore", "value": 20},
+      {"type": "stellar_charge_restore", "value": 20}
+    ]
+  },
+  {
+    "name": "Tighnari's Basic Attack",
+    "type": "Attack",
+    "desc": "Deal dmg to a single enemy (100% atk)",
+    "target": "enemy",
+    "effect": [
+      {"type": "damage", "amount": "1.0 * CASTER.atk"}
+    ],
+    "sp_gain": 1
+  },
+  {
+    "name": "Tighnari's Skill",
+    "type": "Attack/Debuff",
+    "desc": "Attack all enemies (100% atk). With a 75% base chance to decrease enemies incoming healing by 30% for 3 turns",
+    "target": "all_enemies",
+    "cost": {"sp": 1},
+    "effect": [
+      {"type": "damage", "amount": "1.0 * CASTER.atk"},
+      {"type": "healing_debuff", "value": 30, "duration": 3, "chance": 0.75, "target": "all_enemies"}
+    ]
+  },
+  {
+    "name": "Tighnari's Ultimate",
+    "type": "Attack/Healing Debuff",
+    "desc": "Deal dmg to random enemies 3 times (130% atk). Enemies hit have a 100% base chance to have their incoming healing decreased by 100% for 3 turns",
+    "target": "random_enemies",
+    "cost": {"energy": 100},
+    "effect": [
+      {"type": "random_hits", "count": 3, "effects": [
+        {"type": "damage", "amount": "1.3 * CASTER.atk"},
+        {"type": "healing_debuff", "value": 100, "duration": 3, "chance": 1.0}
+      ]}
+    ]
+  },
+  {
+    "name": "Tighnari's Stellar Ultimate",
+    "type": "Attack/Healing Debuff",
+    "desc": "Deal dmg to 3 random enemies (170% atk). Enemies have a 130% base chance to have their incoming healing decreased by 100% for 3 turns",
+    "target": "random_enemies",
+    "cost": {"stellar_charge": 200},
+    "effect": [
+      {"type": "random_hits", "count": 3, "effects": [
+        {"type": "damage", "amount": "1.7 * CASTER.atk"},
+        {"type": "healing_debuff", "value": 100, "duration": 3, "chance": 1.3}
+      ]}
+    ]
+  },
+  {
+    "name": "Ike's Basic Attack",
+    "type": "Attack",
+    "desc": "Deal dmg target (100% atk)",
+    "target": "enemy",
+    "effect": [
+      {"type": "damage", "amount": "1.0 * CASTER.atk"}
+    ],
+    "sp_gain": 1
+  },
+  {
+    "name": "Ike's Skill",
+    "type": "Attack",
+    "desc": "Attack all enemies (100% atk)",
+    "target": "all_enemies",
+    "cost": {"sp": 1},
+    "effect": [
+      {"type": "damage", "amount": "1.0 * CASTER.atk"}
+    ]
+  },
+  {
+    "name": "Ike's Ultimate",
+    "type": "Attack",
+    "desc": "Attack all enemies (150% atk)",
+    "target": "all_enemies",
+    "cost": {"energy": 100},
+    "effect": [
+      {"type": "damage", "amount": "1.5 * CASTER.atk"}
+    ]
+  },
+  {
+    "name": "Ike's Stellar Ultimate",
+    "type": "Attack",
+    "desc": "Attack all enemies (200% atk)",
+    "target": "all_enemies",
+    "cost": {"stellar_charge": 200},
+    "effect": [
+      {"type": "damage", "amount": "2.0 * CASTER.atk"}
+    ]
+  }
+] 

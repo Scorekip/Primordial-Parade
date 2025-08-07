@@ -1,0 +1,277 @@
+{
+  "main_menu": {
+    "description": "Main menu layout configuration",
+    "buttons": [
+      {
+        "text": "Character",
+        "width": 20,
+        "command": "show_character_menu",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Party",
+        "width": 20,
+        "command": "show_party_menu",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Level Selector",
+        "width": 20,
+        "command": "show_level_selector",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Gacha",
+        "width": 20,
+        "command": "show_gacha_menu",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Artifacts",
+        "width": 20,
+        "command": "show_artifact_menu",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Lounge",
+        "width": 20,
+        "command": "show_lounge_menu",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Info",
+        "width": 20,
+        "command": "show_info",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Redeem Code",
+        "width": 20,
+        "command": "show_redeem_code",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Settings",
+        "width": 20,
+        "command": "show_settings_menu",
+        "bg": "#333",
+        "fg": "white"
+      },
+      {
+        "text": "Exit",
+        "width": 20,
+        "command": "exit_game",
+        "bg": "#333",
+        "fg": "white"
+      }
+    ]
+  },
+  "character_menu": {
+    "description": "Character menu layout configuration",
+    "character_buttons": {
+      "width": 25,
+      "bg": "#333",
+      "fg": "white",
+      "locked_bg": "#666",
+      "locked_fg": "#ccc"
+    },
+    "info_frame": {
+      "relief": "groove",
+      "borderwidth": 2
+    },
+    "canvas": {
+      "borderwidth": 0
+    }
+  },
+  "battle_ui": {
+    "description": "Battle UI layout configuration",
+    "frames": {
+      "header_frame": {
+        "bg": "#2c3e50",
+        "relief": "raised",
+        "borderwidth": 2
+      },
+      "left_frame": {
+        "bg": "party_bg",
+        "relief": "groove",
+        "borderwidth": 2
+      },
+      "right_frame": {
+        "bg": "enemy_bg",
+        "relief": "groove",
+        "borderwidth": 2
+      },
+      "center_frame": {
+        "bg": "#34495e",
+        "relief": "raised",
+        "borderwidth": 2
+      }
+    },
+    "buttons": {
+      "action_buttons": {
+        "width": 12,
+        "bg": "#333",
+        "fg": "white"
+      },
+      "end_battle": {
+        "width": 12,
+        "bg": "#e74c3c",
+        "fg": "white"
+      }
+    },
+    "text_widgets": {
+      "battle_log": {
+        "height": 18,
+        "width": 60,
+        "font": "Arial",
+        "font_size": 10
+      }
+    }
+  },
+  "artifact_menu": {
+    "description": "Artifact menu layout configuration",
+    "frames": {
+      "artifact_frame": {
+        "relief": "groove",
+        "borderwidth": 2
+      },
+      "stats_frame": {
+        "relief": "groove",
+        "borderwidth": 2
+      },
+      "effects_frame": {
+        "relief": "groove",
+        "borderwidth": 2
+      }
+    },
+    "buttons": {
+      "upgrade_button": {
+        "width": 15,
+        "bg": "#27ae60",
+        "fg": "white"
+      }
+    }
+  },
+  "gacha_menu": {
+    "description": "Gacha menu layout configuration",
+    "frames": {
+      "banner_frame": {
+        "relief": "groove",
+        "borderwidth": 2
+      },
+      "ascension_frame": {
+        "relief": "groove",
+        "borderwidth": 2
+      },
+      "materials_frame": {
+        "relief": "groove",
+        "borderwidth": 2
+      }
+    },
+    "buttons": {
+      "pull_button": {
+        "width": 15,
+        "bg": "#e74c3c",
+        "fg": "white"
+      },
+      "pull_ten_button": {
+        "width": 15,
+        "bg": "#f39c12",
+        "fg": "white"
+      }
+    }
+  },
+  "text_widgets": {
+    "description": "Text widget configurations",
+    "info_text": {
+      "wrap": "word",
+      "font": "Arial",
+      "font_size": 12,
+      "height": 30,
+      "width": 80
+    },
+    "battle_log": {
+      "wrap": "word",
+      "font": "Arial",
+      "font_size": 10,
+      "height": 18,
+      "width": 60
+    }
+  },
+  "colors": {
+    "description": "UI color scheme configurations",
+    "dark_mode": {
+      "bg": "#222",
+      "fg": "white",
+      "button_bg": "#333",
+      "button_fg": "white",
+      "frame_bg": "#333",
+      "highlight_bg": "#444"
+    },
+    "light_mode": {
+      "bg": "#f8f9fa",
+      "fg": "black",
+      "button_bg": "#3498db",
+      "button_fg": "white",
+      "frame_bg": "#ecf0f1",
+      "highlight_bg": "#bdc3c7"
+    }
+  },
+  "dimensions": {
+    "main_window": {
+      "width": 1200,
+      "height": 800,
+      "min_width": 800,
+      "min_height": 600
+    },
+    "battle_window": {
+      "width": 1400,
+      "height": 900,
+      "min_width": 1000,
+      "min_height": 700
+    },
+    "character_info": {
+      "width": 600,
+      "height": 500,
+      "min_width": 400,
+      "min_height": 300
+    },
+    "artifact_info": {
+      "width": 500,
+      "height": 400,
+      "min_width": 350,
+      "min_height": 250
+    }
+  },
+  "fonts": {
+    "description": "Font configurations",
+    "default": {
+      "family": "Arial",
+      "size": 10,
+      "weight": "normal"
+    },
+    "title": {
+      "family": "Arial",
+      "size": 14,
+      "weight": "bold"
+    },
+    "header": {
+      "family": "Arial",
+      "size": 12,
+      "weight": "bold"
+    },
+    "button": {
+      "family": "Arial",
+      "size": 10,
+      "weight": "normal"
+    }
+  }
+} 

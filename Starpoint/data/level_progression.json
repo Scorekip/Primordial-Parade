@@ -1,0 +1,178 @@
+{
+  "unlock_requirements": {
+    "description": "Level progression unlock requirements",
+    "artifacts": {
+      "description": "Unlock artifacts feature",
+      "requirement_type": "total_stars",
+      "value": 15,
+      "area": "critter_pass",
+      "message": "Artifacts unlocked! Requires 15 stars in Critter Pass"
+    },
+    "lounge": {
+      "description": "Unlock lounge feature",
+      "requirement_type": "total_stars",
+      "value": 60,
+      "area": "critter_pass",
+      "message": "Lounge unlocked! Requires 60 stars in Critter Pass"
+    },
+    "genesis_code_restrictions": {
+      "description": "Features hidden when genesis code is used",
+      "hidden_features": ["artifacts", "lounge"],
+      "message": "Genesis code used - artifacts and lounge hidden"
+    }
+  },
+  "level_areas": {
+    "description": "Level area configurations",
+    "critter_pass": {
+      "description": "Critter Pass area",
+      "total_levels": 20,
+      "max_stars_per_level": 3,
+      "total_max_stars": 60,
+      "unlock_requirements": {
+        "artifacts": 15,
+        "lounge": 60
+      }
+    },
+    "test_levels": {
+      "description": "Test levels area",
+      "total_levels": 10,
+      "max_stars_per_level": 3,
+      "total_max_stars": 30,
+      "unlock_requirements": {}
+    },
+    "farming_levels": {
+      "description": "Farming levels area",
+      "total_levels": 5,
+      "max_stars_per_level": 3,
+      "total_max_stars": 15,
+      "unlock_requirements": {}
+    }
+  },
+  "character_unlocks": {
+    "description": "Character unlock requirements",
+    "soul_fragments": {
+      "description": "Soul fragments needed to unlock characters",
+      "fragments_per_character": 20,
+      "message": "Need 20 soul fragments to unlock character"
+    },
+    "affection_levels": {
+      "description": "Affection level requirements by rarity",
+      "starter": {
+        "max_level": 10,
+        "requirements": [0, 10, 25, 45, 70, 100, 135, 175, 220, 270]
+      },
+      "rare": {
+        "max_level": 10,
+        "requirements": [0, 15, 35, 60, 90, 125, 165, 210, 260, 315]
+      },
+      "super_rare": {
+        "max_level": 10,
+        "requirements": [0, 20, 45, 75, 110, 150, 195, 245, 300, 360]
+      },
+      "ultra_rare": {
+        "max_level": 10,
+        "requirements": [0, 25, 55, 90, 130, 175, 225, 280, 340, 405]
+      },
+      "primordial": {
+        "max_level": 10,
+        "requirements": [0, 30, 65, 105, 150, 200, 255, 315, 380, 450]
+      }
+    }
+  },
+  "artifact_unlocks": {
+    "description": "Artifact unlock requirements",
+    "upgrade_requirements": {
+      "description": "Requirements for artifact upgrades",
+      "materials_needed": {
+        "common": 1,
+        "rare": 2,
+        "super_rare": 3,
+        "ultra_rare": 4,
+        "primordial": 5
+      }
+    }
+  },
+  "feature_unlocks": {
+    "description": "Feature unlock progression",
+    "progression_steps": [
+      {
+        "step": 1,
+        "feature": "basic_gameplay",
+        "description": "Basic gameplay unlocked",
+        "requirement": "none"
+      },
+      {
+        "step": 2,
+        "feature": "artifacts",
+        "description": "Artifacts system unlocked",
+        "requirement": "15_critter_stars"
+      },
+      {
+        "step": 3,
+        "feature": "lounge",
+        "description": "Lounge system unlocked",
+        "requirement": "60_critter_stars"
+      },
+      {
+        "step": 4,
+        "feature": "advanced_battles",
+        "description": "Advanced battle mechanics unlocked",
+        "requirement": "complete_critter_pass"
+      }
+    ]
+  },
+  "battle_rewards": {
+    "description": "Battle completion rewards",
+    "star_rewards": {
+      "1_star": {
+        "shards": 10,
+        "experience": 50
+      },
+      "2_stars": {
+        "shards": 20,
+        "experience": 100
+      },
+      "3_stars": {
+        "shards": 30,
+        "experience": 150
+      }
+    },
+    "completion_bonuses": {
+      "first_time": {
+        "shards": 50,
+        "experience": 200
+      },
+      "perfect_clear": {
+        "shards": 100,
+        "experience": 500
+      }
+    }
+  },
+  "progression_tracking": {
+    "description": "Progression tracking configuration",
+    "tracked_metrics": [
+      "total_stars_earned",
+      "levels_completed",
+      "characters_unlocked",
+      "artifacts_obtained",
+      "affection_levels_reached"
+    ],
+    "milestone_rewards": {
+      "10_stars": {
+        "reward_type": "shards",
+        "amount": 100,
+        "message": "Milestone reached: 10 stars earned!"
+      },
+      "25_stars": {
+        "reward_type": "shards",
+        "amount": 250,
+        "message": "Milestone reached: 25 stars earned!"
+      },
+      "50_stars": {
+        "reward_type": "shards",
+        "amount": 500,
+        "message": "Milestone reached: 50 stars earned!"
+      }
+    }
+  }
+} 

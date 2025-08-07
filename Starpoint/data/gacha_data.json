@@ -1,0 +1,91 @@
+{
+  "currency": {
+    "name": "Shards of Omnipresence",
+    "short_name": "Shards",
+    "starting_amount": 2000,
+    "earn_per_star": 100,
+    "duplicate_shard_value": 50
+  },
+  "gacha_pools": {
+    "standard": {
+      "name": "Standard Banner",
+      "single_cost": 100,
+      "ten_cost": 900,
+      "rates": {
+        "common_mat": 18,
+        "rare_fragment": 37,
+        "epic_mat": 10,
+        "super_rare_fragment": 15,
+        "legendary_mat": 4,
+        "ultra_rare_fragment": 8,
+        "ultra_rare": 2,
+        "primordial_fragment": 2,
+        "super_rare": 8,
+        "rare": 30,
+        "primordial": 0.5
+      },
+      "guarantees": {
+        "ten_pull": "rare",
+        "thirty_pull": "super_rare",
+        "hundred_pull": "ultra_rare",
+        "three_hundred_pull": "primordial"
+      },
+      "items": {
+        "common_mat": ["Artifact Upgrade Material (Common)"],
+        "epic_mat": ["Artifact Upgrade Material (Epic)"],
+        "rare_fragment": ["Skip's Soul Fragment", "Noel's Soul Fragment", "Nimrod's Soul Fragment", "Ike's Soul Fragment"],
+        "super_rare_fragment": ["Tighnari's Soul Fragment"],
+        "legendary_mat": ["Artifact Upgrade Material (Legendary)"],
+        "ultra_rare_fragment": ["Sunday's Soul Fragment"],
+        "ultra_rare": ["Sunday"],
+        "primordial_fragment": ["Placeholder Primordial's Soul Fragment"],
+        "super_rare": ["Tighnari"],
+        "rare": ["Skip", "Noel", "Nimrod", "Ike"],
+        "primordial": ["Placeholder Primordial"]
+      },
+      "fragment_quantities": {
+        "1_fragment": 60,
+        "2_fragments": 30,
+        "3_fragments": 10
+      },
+      "fragment_compensation": {
+        "rare": 10,
+        "super_rare": 20,
+        "ultra_rare": 30,
+        "primordial": 50
+      }
+    }
+  },
+  "pity_system": {
+    "ten_pull_counter": 0,
+    "thirty_pull_counter": 0,
+    "hundred_pull_counter": 0,
+    "three_hundred_pull_counter": 0
+  },
+  "character_ascensions": {
+    "Skip": {
+      "3rd_ascension": "+15% max hp",
+      "5th_ascension": "+15% outgoing healing"
+    },
+    "Noel": {
+      "3rd_ascension": "+15% def",
+      "5th_ascension": "+15% shield effect"
+    },
+    "Nimrod": {
+      "3rd_ascension": "+15% atk",
+      "5th_ascension": "+15% ult dmg bonus"
+    },
+    "Ike": {
+      "3rd_ascension": "+15% attack",
+      "5th_ascension": "+15% energy gain bonus"
+    },
+    "Tighnari": {
+      "3rd_ascension": "+15% debuff hit rate",
+      "5th_ascension": "while tighnari is in the party all allies get a 10% incoming healing boost"
+    },
+    "Sunday": {
+      "3rd_ascension": "using skill on an ally makes their next attack deal 25% more dmg",
+      "5th_ascension": "using skill on an ally increases their atk by 1% for every 100 atk Sunday has for 3 turns"
+    }
+  }
+} 

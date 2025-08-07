@@ -1,0 +1,307 @@
+[ 
+  {
+    "name": "Skip",
+    "element": "Neutral",
+    "classtype": "Healer",
+    "max_hp": 3100,
+    "atk": 1000,
+    "defense": 1700,
+    "max_energy": 100,
+    "energy_gain_bonus": 0,
+    "stellar_charge_gain_bonus": 0,
+    "debuff_hit_rate": 0,
+    "debuff_resist": 0,
+    "skills": [
+      "Skip's Basic Attack",
+      "Skip's Skill",
+      "Skip's Ultimate",
+      "Skip's Stellar Ultimate"
+    ],
+    "passive": "increase incoming healing for all allies under 50% max HP by 20%",
+    "max_stellar_charge": 300,
+    "skill_selection": {
+      "skill": {
+        "name": "Skip's Skill",
+        "target_type": "ally",
+        "sp_cost": 1
+      },
+      "ultimate": {
+        "name": "Skip's Ultimate",
+        "target_type": "ally",
+        "energy_cost": 100
+      },
+      "stellar": {
+        "name": "Skip's Stellar Ultimate",
+        "target_type": "ally",
+        "stellar_cost": 300
+      }
+    },
+    "passive_effects": [
+      {
+        "trigger": "heal_ally_low_hp",
+        "condition": "target_hp_below_50",
+        "effect": {
+          "type": "healing_bonus",
+          "value": 20,
+          "description": "Increase healing by 20% when target is below 50% HP"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Noel",
+    "element": "Fire",
+    "classtype": "Tank",
+    "max_hp": 2900,
+    "atk": 1000,
+    "defense": 1750,
+    "max_energy": 140,
+    "energy_gain_bonus": 0,
+    "stellar_charge_gain_bonus": 0,
+    "debuff_hit_rate": 0,
+    "debuff_resist": 0,
+    "skills": [
+      "Noel's Basic Attack",
+      "Noel's Skill",
+      "Noel's Ultimate",
+      "Noel's Stellar Ultimate"
+    ],
+    "passive": "when HP is under 50% increase user's def by 40%",
+    "max_stellar_charge": 280,
+    "skill_selection": {
+      "skill": {
+        "name": "Noel's Skill",
+        "target_type": "ally",
+        "sp_cost": 1
+      },
+      "ultimate": {
+        "name": "Noel's Ultimate",
+        "target_type": "enemy",
+        "energy_cost": 140
+      },
+      "stellar": {
+        "name": "Noel's Stellar Ultimate",
+        "target_type": "enemy",
+        "stellar_cost": 280
+      }
+    },
+    "passive_effects": [
+      {
+        "trigger": "hp_below_50",
+        "condition": "self_hp_below_50",
+        "effect": {
+          "type": "def_buff",
+          "value": 40,
+          "description": "Increase defense by 40% when HP is below 50%"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Nimrod",
+    "element": "Ice",
+    "classtype": "Caster",
+    "max_hp": 2250,
+    "atk": 1850,
+    "defense": 1200,
+    "max_energy": 100,
+    "energy_gain_bonus": 0,
+    "stellar_charge_gain_bonus": 0,
+    "debuff_hit_rate": 0,
+    "debuff_resist": 0,
+    "skills": [
+      "Nimrod's Basic Attack",
+      "Nimrod's Skill",
+      "Nimrod's Ultimate",
+      "Nimrod's Stellar Ultimate"
+    ],
+    "passive": "Deal 10% more dmg to wind enemies and take 10% less from lightning enemies",
+    "max_stellar_charge": 250,
+    "skill_selection": {
+      "skill": {
+        "name": "Nimrod's Skill",
+        "target_type": "enemy",
+        "sp_cost": 1
+      },
+      "ultimate": {
+        "name": "Nimrod's Ultimate",
+        "target_type": "enemy",
+        "energy_cost": 100
+      },
+      "stellar": {
+        "name": "Nimrod's Stellar Ultimate",
+        "target_type": "enemy",
+        "stellar_cost": 250
+      }
+    },
+    "passive_effects": [
+      {
+        "trigger": "vs_element",
+        "element": "Wind",
+        "effect": { 
+          "type": "dmg_bonus", 
+          "value": 10, 
+          "duration": "always",
+          "description": "Deal 10% more damage to Wind enemies"
+        },
+        "target": "self"
+      },
+      {
+        "trigger": "from_element",
+        "element": "Lightning",
+        "effect": { 
+          "type": "dr_buff", 
+          "value": 10, 
+          "duration": "always",
+          "description": "Take 10% less damage from Lightning enemies"
+        },
+        "target": "self"
+      }
+    ]
+  },
+  {
+    "name": "Sunday",
+    "element": "Celestial",
+    "classtype": "Support",
+    "max_hp": 2700,
+    "atk": 1700,
+    "defense": 1700,
+    "max_energy": 170,
+    "energy_gain_bonus": 0,
+    "stellar_charge_gain_bonus": 0,
+    "debuff_hit_rate": 0,
+    "debuff_resist": 0,
+    "skills": [
+      "Sunday's Basic Attack",
+      "Sunday's Skill",
+      "Sunday's Ultimate",
+      "Sunday's Stellar Ultimate"
+    ],
+    "passive": "when using skill on an ally remove 1 debuff from them",
+    "max_stellar_charge": 340,
+    "skill_selection": {
+      "skill": {
+        "name": "Sunday's Skill",
+        "target_type": "ally",
+        "sp_cost": 1
+      },
+      "ultimate": {
+        "name": "Sunday's Ultimate",
+        "target_type": "ally",
+        "energy_cost": 170
+      },
+      "stellar": {
+        "name": "Sunday's Stellar Ultimate",
+        "target_type": "ally",
+        "stellar_cost": 340
+      }
+    },
+    "passive_effects": [
+      {
+        "trigger": "skill_on_ally",
+        "effect": {
+          "type": "remove_debuff",
+          "count": 1,
+          "description": "Remove 1 debuff from target ally when using skill"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Tighnari",
+    "element": "Nature",
+    "classtype": "Saboteur",
+    "max_hp": 3000,
+    "atk": 1350,
+    "defense": 1500,
+    "max_energy": 100,
+    "energy_gain_bonus": 0,
+    "stellar_charge_gain_bonus": 0,
+    "debuff_hit_rate": 0,
+    "debuff_resist": 0,
+    "skills": [
+      "Tighnari's Basic Attack",
+      "Tighnari's Skill",
+      "Tighnari's Ultimate",
+      "Tighnari's Stellar Ultimate"
+    ],
+    "passive": "+15% incoming healing to user",
+    "max_stellar_charge": 200,
+    "skill_selection": {
+      "skill": {
+        "name": "Tighnari's Skill",
+        "target_type": "enemy",
+        "sp_cost": 1
+      },
+      "ultimate": {
+        "name": "Tighnari's Ultimate",
+        "target_type": "enemy",
+        "energy_cost": 100
+      },
+      "stellar": {
+        "name": "Tighnari's Stellar Ultimate",
+        "target_type": "enemy",
+        "stellar_cost": 200
+      }
+    },
+    "passive_effects": [
+      {
+        "trigger": "always",
+        "effect": {
+          "type": "healing_bonus",
+          "value": 15,
+          "description": "Increase incoming healing by 15%"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Ike",
+    "element": "Water",
+    "classtype": "Caster",
+    "max_hp": 2500,
+    "atk": 1520,
+    "defense": 1200,
+    "max_energy": 100,
+    "energy_gain_bonus": 0,
+    "stellar_charge_gain_bonus": 0,
+    "debuff_hit_rate": 0,
+    "debuff_resist": 0,
+    "skills": [
+      "Ike's Basic Attack",
+      "Ike's Skill",
+      "Ike's Ultimate",
+      "Ike's Stellar Ultimate"
+    ],
+    "passive": "for every enemy currently in battle increase Ike's atk by 5% up to a total of 25%",
+    "max_stellar_charge": 200,
+    "skill_selection": {
+      "skill": {
+        "name": "Ike's Skill",
+        "target_type": "enemy",
+        "sp_cost": 1
+      },
+      "ultimate": {
+        "name": "Ike's Ultimate",
+        "target_type": "enemy",
+        "energy_cost": 100
+      },
+      "stellar": {
+        "name": "Ike's Stellar Ultimate",
+        "target_type": "enemy",
+        "stellar_cost": 200
+      }
+    },
+    "passive_effects": [
+      {
+        "trigger": "battle_start",
+        "effect": {
+          "type": "atk_buff_per_enemy",
+          "value": 5,
+          "max_value": 25,
+          "description": "Increase ATK by 5% per enemy in battle, up to 25%"
+        }
+      }
+    ]
+  }
+]

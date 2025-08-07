@@ -1,0 +1,417 @@
+[
+  {
+    "section": "Critter Pass",
+    "enemies": [
+      {
+        "enemy": "Foam Slime",
+        "states": {},
+        "ai": [
+          {
+            "if": "true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 500}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Spinner",
+        "states": {},
+        "ai": [
+          {
+            "if": "true",
+            "do": [
+              {"type": "attack", "target": "all", "damage": 250}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Flower Dweller",
+        "states": {},
+        "ai": [
+          {
+            "if": "true",
+            "do": [
+              {"type": "heal", "target": "all_enemies", "amount": 1000}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Crawler",
+        "states": {},
+        "ai": [
+          {
+            "if": "true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 500, "adjacent": 250}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Stone Hurdler",
+        "states": {"phase": 0},
+        "ai": [
+          {
+            "if": "state.phase == 0",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000, "adjacent": 500},
+              {"type": "set_state", "state": "phase", "value": 1}
+            ]
+          },
+          {
+            "if": "state.phase == 1",
+            "do": [
+              {"type": "attack", "target": "all", "damage": 500},
+              {"type": "set_state", "state": "phase", "value": 0}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Drill Worm",
+        "states": {"burrowed": false, "turn_state": "burrow"},
+        "ai": [
+          {
+            "if": "state.turn_state == 'burrow'",
+            "do": [
+              {"type": "add_effect", "effect": "Burrowed", "target": "self"},
+              {"type": "set_state", "state": "turn_state", "value": "attack"},
+              {"type": "log", "msg": "Drill Worm burrows underground!"}
+            ]
+          },
+          {
+            "if": "state.turn_state == 'attack'",
+            "do": [
+              {"type": "set_state", "state": "burrowed", "value": false},
+              {"type": "set_state", "state": "turn_state", "value": "burrow"},
+              {"type": "attack", "target": "single", "damage": 1500},
+              {"type": "log", "msg": "Drill Worm emerges from underground and attacks!"}
+            ]
+          }
+        ],
+        "states_effects": {}
+      },
+      {
+        "enemy": "Frost Flower Dweller",
+        "states": {},
+        "ai": [
+          {
+            "if": "true",
+            "do": [
+              {"type": "attack", "target": "all", "damage": 500, "status": {"type": "freeze", "chance": 0.2, "duration": 2}}
+            ]
+          }
+        ],
+        "passives": [
+          {"type": "heal_missing_hp", "desc": "Heals self and adjacent enemies for 20% of their missing HP (max 5000 per target) at the start of its turn.", "percent": 0.2, "cap": 5000}
+        ]
+      },
+      {
+        "enemy": "Sparkling",
+        "states": {},
+        "ai": [
+          {
+            "if": "true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 700},
+              {"type": "attack", "target": "single", "damage": 700}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Magma Hurdler",
+        "states": {"attack_turn": 0},
+        "ai": [
+          {
+            "if": "state.attack_turn == 0",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 700, "adjacent": 400},
+              {"type": "set_state", "state": "attack_turn", "value": 1}
+            ]
+          },
+          {
+            "if": "state.attack_turn == 1",
+            "do": [
+              {"type": "attack", "target": "all", "damage": 700, "status": {"type": "burn", "chance": 0.6, "duration": 4, "value": 150}},
+              {"type": "set_state", "state": "attack_turn", "value": 0}
+            ]
+          }
+        ],
+        "passives": [
+          {"type": "stone_synergy", "desc": "Takes 25% less damage and deals 25% less damage for each alive Stone Hurdler (up to 100%)."}
+        ]
+      },
+      {
+        "enemy": "Frost Crawler",
+        "states": {"hail_active": false, "frost_turn": 0},
+        "ai": [
+          {
+            "if": "state.frost_turn == 0",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 800, "status": {"type": "freeze", "chance": 0.2, "duration": 2}},
+              {"type": "set_state", "state": "frost_turn", "value": 1}
+            ]
+          },
+          {
+            "if": "state.frost_turn == 1",
+            "do": [
+              {"type": "attack", "target": "random", "targets": 3, "damage": 200, "status": {"type": "freeze", "chance": 0.1, "duration": 2}},
+              {"type": "set_state", "state": "frost_turn", "value": 0}
+            ]
+          }
+        ],
+        "passives": [
+          {"type": "hail", "desc": "Summons hail at the start of battle. Ice enemies heal 10% max HP (max 1000) at start of turn. Non-ice characters take 250 damage at start of turn.", "heal_percent": 0.1, "heal_cap": 1000, "damage": 250}
+        ]
+      },
+      {
+        "enemy": "Bubble Beast",
+        "states": {"bubble_cooldown": 0},
+        "ai": [
+          {
+            "if": "state.bubble_cooldown == 0",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1200, "status": {"type": "bubble", "chance": 1.0, "duration": 2}},
+              {"type": "set_state", "state": "bubble_cooldown", "value": 2}
+            ]
+          },
+          {
+            "if": "state.bubble_cooldown > 0",
+            "do": [
+              {"type": "attack", "target": "all", "damage": 980},
+              {"type": "set_state", "state": "bubble_cooldown", "value": "state.bubble_cooldown - 1"}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Lightning Manifestation",
+        "states": {"lightning_charge": 0},
+        "ai": [
+          {
+            "if": "state.lightning_charge == 0",
+            "do": [
+              {"type": "attack", "target": "random", "targets": 3, "damage": 750},
+              {"type": "set_state", "state": "lightning_charge", "value": 1}
+            ]
+          },
+          {
+            "if": "state.lightning_charge == 1",
+            "do": [
+              {"type": "attack", "target": "all", "damage": 1500},
+              {"type": "energy_drain", "target": "all_party", "amount": 10},
+              {"type": "set_state", "state": "lightning_charge", "value": 0}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy's passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy (Fire)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Fire)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000, "status": {"type": "burn", "chance": 0.8, "duration": 3, "value": 200}}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy (Water)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Water)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy (Nature)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Nature)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy (Wind)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Wind)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy (Lightning)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Lightning)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy (Ice)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Ice)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ],
+        "passives": [
+          {"type": "hail", "desc": "Summons hail at the start of battle. Ice enemies heal 10% max HP (max 1000) at start of turn. Non-ice characters take 250 damage at start of turn.", "heal_percent": 0.1, "heal_cap": 1000, "damage": 250}
+        ]
+      },
+      {
+        "enemy": "Dummy (Dark)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Dark)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy (Light)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Light)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ]
+      },
+      {
+        "enemy": "Dummy (Celestial)",
+        "states": {"energy_given": false},
+        "ai": [
+          {
+            "if": "state.energy_given == false",
+            "do": [
+              {"type": "grant_energy", "target": "all_party", "amount": "max"},
+              {"type": "set_state", "state": "energy_given", "value": true},
+              {"type": "log", "msg": "All party members gain full energy from Dummy (Celestial)'s passive!"}
+            ]
+          },
+          {
+            "if": "state.energy_given == true",
+            "do": [
+              {"type": "attack", "target": "single", "damage": 1000}
+            ]
+          }
+        ]
+      }
+    ]
+  }
+] 

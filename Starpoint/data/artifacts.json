@@ -1,0 +1,67 @@
+[
+  {
+    "name": "Foam Slime Gel",
+    "description": "+10% max HP for equipped character.",
+    "rarity": "Common",
+    "allowed_classes": null,
+    "allowed_elements": null,
+    "allowed_names": null,
+    "effects": [
+      {
+        "type": "max_hp_bonus",
+        "value": 0.10,
+        "description": "Increase max HP by 10%"
+      }
+    ]
+  },
+  {
+    "name": "Star Fruit",
+    "description": "+15% outgoing healing (Healer only).",
+    "rarity": "Epic",
+    "allowed_classes": ["Healer"],
+    "allowed_elements": null,
+    "allowed_names": null,
+    "effects": [
+      {
+        "type": "healing_bonus",
+        "value": 15,
+        "description": "Increase outgoing healing by 15%"
+      }
+    ]
+  },
+  {
+    "name": "Pink Water",
+    "description": "+20% ultimate damage, gain 10 energy after using ultimate (Water only).",
+    "rarity": "Epic",
+    "allowed_classes": null,
+    "allowed_elements": ["Water"],
+    "allowed_names": null,
+    "effects": [
+      {
+        "type": "ult_dmg_bonus",
+        "value": 20,
+        "description": "Increase ultimate damage by 20%"
+      },
+      {
+        "type": "energy_gain_on_ult",
+        "value": 10,
+        "description": "Gain 10 energy after using ultimate"
+      }
+    ]
+  },
+  {
+    "name": "\"Legend of Rebirth\"",
+    "description": "First time equipped character dies, revive at 40% max HP (once per battle). (Skip, Noel, Nimrod, Sunday, Tighnari, Ike only)",
+    "rarity": "Legendary",
+    "allowed_classes": null,
+    "allowed_elements": null,
+    "allowed_names": ["Skip", "Noel", "Nimrod", "Sunday", "Tighnari", "Ike"],
+    "effects": [
+      {
+        "type": "revive_once",
+        "value": 0.4,
+        "description": "Revive at 40% max HP once per battle"
+      }
+    ]
+  }
+] 

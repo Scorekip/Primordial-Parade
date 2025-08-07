@@ -1,0 +1,116 @@
+[
+  {
+    "type": "healing_bonus",
+    "name": "Healing Bonus",
+    "effect_type": "healing_bonus",
+    "desc": "Increases incoming healing by X%.",
+    "duration": 3
+  },
+  {
+    "name": "Noel DR",
+    "effect_type": "dr",
+    "value": 40,
+    "duration": 1,
+    "target_type": "self"
+  },
+  {
+    "type": "freeze",
+    "name": "Freeze",
+    "effect_type": "freeze",
+    "desc": "Prevents action for X turns.",
+    "duration": 2
+  },
+  {
+    "name": "Burn",
+    "effect_type": "burn",
+    "value": 400,
+    "duration": 3,
+    "target_type": "enemy"
+  },
+  {
+    "name": "Bubble",
+    "effect_type": "bubble",
+    "value": 0,
+    "duration": 2,
+    "target_type": "enemy"
+  },
+  {
+    "name": "Crit Rate Up",
+    "effect_type": "crit_rate",
+    "value": 20,
+    "duration": 2,
+    "target_type": "ally"
+  },
+  {
+    "name": "Burrowed",
+    "effect_type": "dr_buff",
+    "value": 100,
+    "duration": 1,
+    "target_type": "self",
+    "desc": "Immune to all damage while burrowed."
+  },
+  {
+    "type": "dr_buff",
+    "name": "Damage Reduction Buff",
+    "effect_type": "dr_buff",
+    "desc": "Decreases damage taken by X%.",
+    "duration": 1
+  },
+  {
+    "type": "def_buff",
+    "name": "Defense Buff",
+    "effect_type": "def_buff",
+    "desc": "Increases defense by X%.",
+    "duration": 2
+  },
+  {
+    "type": "adjacent_splash",
+    "name": "Adjacent Splash",
+    "effect_type": "adjacent_splash",
+    "desc": "Deals damage to enemies adjacent to the main target.",
+    "amount": "varies"
+  },
+  {
+    "type": "crit_rate_buff",
+    "name": "Crit Rate Buff",
+    "effect_type": "crit_rate_buff",
+    "desc": "Increases crit rate by X% for a duration.",
+    "duration": 2
+  },
+  {
+    "type": "crit_dmg_buff",
+    "name": "Crit Damage Buff",
+    "effect_type": "crit_dmg_buff",
+    "desc": "Increases crit damage by X% for a duration.",
+    "duration": 3
+  },
+  {
+    "type": "energy_restore",
+    "name": "Energy Restore",
+    "effect_type": "energy_restore",
+    "desc": "Restores X energy to the target.",
+    "value": 20
+  },
+  {
+    "type": "atk_debuff",
+    "name": "Attack Debuff",
+    "effect_type": "atk_debuff",
+    "desc": "Decreases attack by X% for a duration.",
+    "duration": 3
+  },
+  {
+    "type": "random_hits",
+    "name": "Random Hits",
+    "effect_type": "random_hits",
+    "desc": "Deals damage to random enemies multiple times, can hit the same enemy more than once.",
+    "count": 3
+  },
+  {
+    "type": "caster_vulnerability",
+    "name": "Caster Vulnerability",
+    "effect_type": "caster_vulnerability",
+    "desc": "Target takes increased damage from caster class characters.",
+    "value": 20,
+    "duration": 2
+  }
+] 

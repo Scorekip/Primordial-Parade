@@ -1,0 +1,148 @@
+[
+  {
+    "id": 1,
+    "name": "Level 1",
+    "description": "3x Foam Slime. Element: Water. Health: 2500. Defense: 500. Attack: Deals 250 damage to a single character.",
+    "enemies": ["Foam Slime", "Foam Slime", "Foam Slime"]
+  },
+  {
+    "id": 2,
+    "name": "Level 2",
+    "description": "Foam Slime / Spinner / Foam Slime. Spinner: Neutral, 3000 HP, 300 Def, 200 ATK (all). Foam Slime: Water, 2500 HP, 500 Def, 250 ATK (single).",
+    "enemies": ["Foam Slime", "Spinner", "Foam Slime"]
+  },
+  {
+    "id": 3,
+    "name": "Level 3",
+    "description": "Foam Slime / Spinner / Flower Dweller / Spinner / Foam Slime. Flower Dweller: Nature, 5000 HP, 500 Def, 750 Heal (all enemies).",
+    "enemies": ["Foam Slime", "Spinner", "Flower Dweller", "Spinner", "Foam Slime"]
+  },
+  {
+    "id": 4,
+    "name": "Level 4",
+    "description": "Spinner / Flower Dweller / Spinner / Flower Dweller / Spinner. Flower Dweller: Nature, 5000 HP, 500 Def, 750 Heal (all enemies).",
+    "enemies": ["Spinner", "Flower Dweller", "Spinner", "Flower Dweller", "Spinner"]
+  },
+  {
+    "id": 5,
+    "name": "Level 5",
+    "description": "Crawler / Foam Slime / Foam Slime / Foam Slime / Crawler. Crawler: Dark, 5000 HP, 250 Def, 500 ATK (adjacent).",
+    "enemies": ["Crawler", "Foam Slime", "Foam Slime", "Foam Slime", "Crawler"]
+  },
+  {
+    "id": 6,
+    "name": "Level 6",
+    "description": "Spinner / Crawler / Spinner. Crawler: Dark, 5000 HP, 250 Def, 500 ATK (adjacent).",
+    "enemies": ["Spinner", "Crawler", "Spinner"]
+  },
+  {
+    "id": 7,
+    "name": "Level 7",
+    "description": "Foam Slime / Spinner / Flower Dweller / Crawler. Flower Dweller: Nature, 5000 HP, 500 Def, 750 Heal (all enemies). Crawler: Dark, 5000 HP, 250 Def, 500 ATK (adjacent).",
+    "enemies": ["Foam Slime", "Spinner", "Flower Dweller", "Crawler"]
+  },
+  {
+    "id": 8,
+    "name": "Level 8",
+    "description": "Stone Hurdler / Drill Worm / Stone Hurdler. Stone Hurdler: Neutral, 10000 HP, 500 Def, 700/1000 ATK. Drill Worm: Neutral, 7000 HP, 350 Def, 1000/1500 ATK.",
+    "enemies": ["Stone Hurdler", "Drill Worm", "Stone Hurdler"]
+  },
+  {
+    "id": 9,
+    "name": "Level 9",
+    "description": "Drill Worm / Flower Dweller / Stone Hurdler. Drill Worm: Neutral, 7000 HP, 350 Def, 1000/1500 ATK. Flower Dweller: Nature, 5000 HP, 500 Def, 750 Heal (all enemies).",
+    "enemies": ["Drill Worm", "Flower Dweller", "Stone Hurdler"]
+  },
+  {
+    "id": 10,
+    "name": "Level 10",
+    "description": "Flower Dweller / Frost Flower Dweller / Flower Dweller. Frost Flower Dweller: Ice, 6000 HP, 200 Def, 1500 ATK (all, freeze).",
+    "enemies": ["Flower Dweller", "Frost Flower Dweller", "Flower Dweller"]
+  },
+  {
+    "id": 11,
+    "name": "Level 11",
+    "description": "Stone Hurdler / Frost Flower Dweller / Stone Hurdler. Frost Flower Dweller: Ice, 6000 HP, 200 Def, 1500 ATK (all, freeze).",
+    "enemies": ["Stone Hurdler", "Frost Flower Dweller", "Stone Hurdler"]
+  },
+  {
+    "id": 12,
+    "name": "Level 12",
+    "description": "Crawler / Sparkling / Crawler. Sparkling: Lightning, 7500 HP, 100 Def, 1500 ATK (single, double attack).",
+    "enemies": ["Crawler", "Sparkling", "Crawler"]
+  },
+  {
+    "id": 13,
+    "name": "Level 13",
+    "description": "3x Sparkling. Sparkling: Lightning, 7500 HP, 100 Def, 1500 ATK (single, double attack).",
+    "enemies": ["Sparkling", "Sparkling", "Sparkling"]
+  },
+  {
+    "id": 14,
+    "name": "Level 14",
+    "description": "Stone Hurdler / Drill Worm / Frost Flower Dweller / Sparkling. Multiple elite enemies with varied abilities.",
+    "enemies": ["Stone Hurdler", "Drill Worm", "Frost Flower Dweller", "Sparkling"]
+  },
+  {
+    "id": 15,
+    "name": "Level 15",
+    "description": "Stone Hurdler / Magma Hurdler / Stone Hurdler. Magma Hurdler: Fire, 40000 HP, 500 Def, 1400/600 ATK, burn, boss.",
+    "enemies": ["Stone Hurdler", "Magma Hurdler", "Stone Hurdler"]
+  },
+  {
+    "id": 16,
+    "name": "Level 16",
+    "description": "Frost Crawler / Frost Flower Dweller. Frost Crawler: Ice, 15000 HP, 250 Def, 1200/500 ATK, hail effect, freeze.",
+    "enemies": ["Frost Crawler", "Frost Flower Dweller"]
+  },
+  {
+    "id": 17,
+    "name": "Level 17",
+    "description": "Foam Slime / Foam Slime / Bubble Beast / Foam Slime / Foam Slime. Bubble Beast: Water, 26000 HP, 650 Def, 1200 ATK (single, bubble) or 980 ATK (all). Passive: While alive, all water enemies take 90% less damage.",
+    "enemies": ["Foam Slime", "Foam Slime", "Bubble Beast", "Foam Slime", "Foam Slime"]
+  },
+  {
+    "id": 18,
+    "name": "Level 18",
+    "description": "Sparkling / Lightning Manifestation / Sparkling. Lightning Manifestation: Lightning, 27000 HP, 300 Def, 750 ATK (3 random) or 1500 ATK (all, -10 energy). Passive: Characters don't gain energy from getting hit while alive.",
+    "enemies": ["Sparkling", "Lightning Manifestation", "Sparkling"]
+  },
+  {
+    "id": 19,
+    "name": "Level 19",
+    "description": "2-wave challenge. Wave 1: Foam Slime / Bubble Beast / Foam Slime. Wave 2: Stone Hurdler / Magma Hurdler.",
+    "waves": [
+      {
+        "wave": 1,
+        "enemies": ["Foam Slime", "Bubble Beast", "Foam Slime"]
+      },
+      {
+        "wave": 2,
+        "enemies": ["Stone Hurdler", "Magma Hurdler"]
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Level 20",
+    "description": "2-wave challenge. Wave 1: Frost Crawler. Wave 2: Lightning Manifestation / Sparkling.",
+    "waves": [
+      {
+        "wave": 1,
+        "enemies": ["Frost Crawler"]
+      },
+      {
+        "wave": 2,
+        "enemies": ["Lightning Manifestation", "Sparkling"]
+      }
+    ]
+  },
+  { "id": 21, "name": "Test: Water Dummy", "description": "Three Water Dummies for testing. Each grants full energy to party on first turn, then attacks for 1000 damage.", "enemies": ["Dummy (Water)", "Dummy (Water)", "Dummy (Water)"] },
+  { "id": 22, "name": "Test: Nature Dummy", "description": "Three Nature Dummies for testing. Each grants full energy to party on first turn, then attacks for 1000 damage.", "enemies": ["Dummy (Nature)", "Dummy (Nature)", "Dummy (Nature)"] },
+  { "id": 23, "name": "Test: Wind Dummy", "description": "Three Wind Dummies for testing. Each grants full energy to party on first turn, then attacks for 1000 damage.", "enemies": ["Dummy (Wind)", "Dummy (Wind)", "Dummy (Wind)"] },
+  { "id": 24, "name": "Test: Lightning Dummy", "description": "Three Lightning Dummies for testing. Each grants full energy to party on first turn, then attacks for 1000 damage.", "enemies": ["Dummy (Lightning)", "Dummy (Lightning)", "Dummy (Lightning)"] },
+  { "id": 25, "name": "Test: Ice Dummy", "description": "Three Ice Dummies for testing with hail effect. Each grants full energy to party on first turn, then attacks for 1000 damage. Hail damages non-ice characters and heals ice characters.", "enemies": ["Dummy (Ice)", "Dummy (Ice)", "Dummy (Ice)"] },
+  { "id": 26, "name": "Test: Dark Dummy", "description": "Three Dark Dummies for testing. Each grants full energy to party on first turn, then attacks for 1000 damage.", "enemies": ["Dummy (Dark)", "Dummy (Dark)", "Dummy (Dark)"] },
+  { "id": 27, "name": "Test: Light Dummy", "description": "Three Light Dummies for testing. Each grants full energy to party on first turn, then attacks for 1000 damage.", "enemies": ["Dummy (Light)", "Dummy (Light)", "Dummy (Light)"] },
+  { "id": 28, "name": "Test: Celestial Dummy", "description": "Three Celestial Dummies for testing. Each grants full energy to party on first turn, then attacks for 1000 damage.", "enemies": ["Dummy (Celestial)", "Dummy (Celestial)", "Dummy (Celestial)"] }
+] 

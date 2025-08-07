@@ -1,0 +1,9 @@
+{
+  "dark_mode": true,
+  "hotkeys": {
+    "basic_attack": "z",
+    "skill": "x",
+    "ultimate": "c",
+    "stellar_ultimate": "v"
+  }
+}
